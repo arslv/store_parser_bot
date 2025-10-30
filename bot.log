@@ -1,0 +1,466 @@
+2025-09-12 16:18:21,887 - __main__ - ERROR - Токен бота не найден! Установите переменную BOT_TOKEN в .env файле
+2025-09-12 16:18:40,015 - __main__ - INFO - Запуск бота...
+2025-09-12 16:18:40,015 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:18:40,015 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:18:40,017 - link_checker - INFO - Нет активных ссылок для проверки
+2025-09-12 16:18:40,017 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:18:40,017 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:18:40,017 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:18:40,022 - __main__ - INFO - Добавлен владелец бота с ID: 359648876
+2025-09-12 16:18:40,022 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:18:40,022 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:18:40,523 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:18:40,657 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:40,657 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:18:44,798 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:44,798 - aiogram.dispatcher - WARNING - Sleep for 1.340525 seconds and try again... (tryings = 1, bot id = 8046904407)
+2025-09-12 16:18:46,279 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:46,279 - aiogram.dispatcher - WARNING - Sleep for 1.734438 seconds and try again... (tryings = 2, bot id = 8046904407)
+2025-09-12 16:18:51,145 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:51,146 - aiogram.dispatcher - WARNING - Sleep for 2.266787 seconds and try again... (tryings = 3, bot id = 8046904407)
+2025-09-12 16:18:53,539 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:53,539 - aiogram.dispatcher - WARNING - Sleep for 2.834365 seconds and try again... (tryings = 4, bot id = 8046904407)
+2025-09-12 16:18:59,506 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramConflictError: Telegram server says - Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first
+2025-09-12 16:18:59,506 - aiogram.dispatcher - WARNING - Sleep for 3.889046 seconds and try again... (tryings = 5, bot id = 8046904407)
+2025-09-12 16:19:13,540 - aiogram.dispatcher - INFO - Connection established (tryings = 6, bot id = 8046904407)
+2025-09-12 16:19:17,605 - aiogram.event - INFO - Update id=5609846 is handled. Duration 300 ms by bot id=8046904407
+2025-09-12 16:19:18,911 - aiogram.event - INFO - Update id=5609847 is handled. Duration 165 ms by bot id=8046904407
+2025-09-12 16:19:21,655 - aiogram.event - INFO - Update id=5609848 is handled. Duration 134 ms by bot id=8046904407
+2025-09-12 16:19:24,337 - aiogram.event - INFO - Update id=5609849 is handled. Duration 180 ms by bot id=8046904407
+2025-09-12 16:19:27,866 - aiogram.event - INFO - Update id=5609850 is handled. Duration 118 ms by bot id=8046904407
+2025-09-12 16:19:31,065 - aiogram.event - INFO - Update id=5609851 is handled. Duration 170 ms by bot id=8046904407
+2025-09-12 16:21:41,565 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:21:41,565 - __main__ - INFO - Остановка бота...
+2025-09-12 16:21:41,566 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:21:41,566 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:21:41,829 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:21:41,829 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:21:41,829 - __main__ - INFO - Бот остановлен
+2025-09-12 16:21:41,830 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:21:41,830 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:21:44,090 - __main__ - INFO - Запуск бота...
+2025-09-12 16:21:44,090 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:21:44,090 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:21:44,091 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:21:44,091 - link_checker - INFO - Нет активных ссылок для проверки
+2025-09-12 16:21:44,091 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:21:44,091 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:21:44,092 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:21:44,092 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:21:44,589 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:21:47,877 - aiogram.event - INFO - Update id=5609852 is handled. Duration 308 ms by bot id=8046904407
+2025-09-12 16:21:50,110 - aiogram.event - INFO - Update id=5609853 is handled. Duration 145 ms by bot id=8046904407
+2025-09-12 16:21:52,723 - aiogram.event - INFO - Update id=5609854 is handled. Duration 121 ms by bot id=8046904407
+2025-09-12 16:21:55,244 - aiogram.event - INFO - Update id=5609855 is handled. Duration 149 ms by bot id=8046904407
+2025-09-12 16:21:56,939 - aiogram.event - INFO - Update id=5609856 is handled. Duration 118 ms by bot id=8046904407
+2025-09-12 16:21:58,693 - aiogram.event - INFO - Update id=5609857 is handled. Duration 155 ms by bot id=8046904407
+2025-09-12 16:22:03,311 - aiogram.event - INFO - Update id=5609858 is handled. Duration 183 ms by bot id=8046904407
+2025-09-12 16:27:28,422 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:27:28,422 - __main__ - INFO - Остановка бота...
+2025-09-12 16:27:28,423 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:27:28,423 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:27:28,675 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:27:28,675 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:27:28,676 - __main__ - INFO - Бот остановлен
+2025-09-12 16:27:28,676 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:27:28,677 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:27:31,033 - __main__ - INFO - Запуск бота...
+2025-09-12 16:27:31,034 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:27:31,034 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:27:31,035 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:27:31,035 - link_checker - INFO - Нет активных ссылок для проверки
+2025-09-12 16:27:31,035 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:27:31,035 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:27:31,036 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:27:31,036 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:27:31,520 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:27:35,318 - aiogram.event - INFO - Update id=5609859 is handled. Duration 316 ms by bot id=8046904407
+2025-09-12 16:27:37,100 - aiogram.event - INFO - Update id=5609860 is handled. Duration 174 ms by bot id=8046904407
+2025-09-12 16:27:39,333 - aiogram.event - INFO - Update id=5609861 is handled. Duration 132 ms by bot id=8046904407
+2025-09-12 16:27:40,543 - aiogram.event - INFO - Update id=5609862 is handled. Duration 146 ms by bot id=8046904407
+2025-09-12 16:27:41,743 - aiogram.event - INFO - Update id=5609863 is handled. Duration 123 ms by bot id=8046904407
+2025-09-12 16:27:43,413 - aiogram.event - INFO - Update id=5609864 is handled. Duration 269 ms by bot id=8046904407
+2025-09-12 16:27:44,660 - aiogram.event - INFO - Update id=5609865 is handled. Duration 114 ms by bot id=8046904407
+2025-09-12 16:29:34,937 - aiogram.event - INFO - Update id=5609866 is handled. Duration 192 ms by bot id=8046904407
+2025-09-12 16:29:42,255 - aiogram.event - INFO - Update id=5609867 is handled. Duration 118 ms by bot id=8046904407
+2025-09-12 16:29:44,097 - aiogram.event - INFO - Update id=5609868 is handled. Duration 158 ms by bot id=8046904407
+2025-09-12 16:29:47,438 - aiogram.event - INFO - Update id=5609869 is handled. Duration 122 ms by bot id=8046904407
+2025-09-12 16:29:49,234 - aiogram.event - INFO - Update id=5609870 is handled. Duration 145 ms by bot id=8046904407
+2025-09-12 16:32:52,014 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:32:52,014 - __main__ - INFO - Остановка бота...
+2025-09-12 16:32:52,014 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:32:52,014 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:32:52,277 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:32:52,277 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:32:52,277 - __main__ - INFO - Бот остановлен
+2025-09-12 16:32:52,278 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:32:52,278 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:32:54,524 - __main__ - INFO - Запуск бота...
+2025-09-12 16:32:54,524 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:32:54,524 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:32:54,525 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:32:54,526 - link_checker - INFO - Нет активных ссылок для проверки
+2025-09-12 16:32:54,526 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:32:54,526 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:32:54,526 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:32:54,527 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:32:55,012 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:32:59,857 - aiogram.event - INFO - Update id=5609871 is handled. Duration 400 ms by bot id=8046904407
+2025-09-12 16:33:01,140 - aiogram.event - INFO - Update id=5609872 is handled. Duration 224 ms by bot id=8046904407
+2025-09-12 16:33:02,814 - aiogram.event - INFO - Update id=5609873 is handled. Duration 112 ms by bot id=8046904407
+2025-09-12 16:33:04,720 - aiogram.event - INFO - Update id=5609874 is handled. Duration 243 ms by bot id=8046904407
+2025-09-12 16:33:07,285 - aiogram.event - INFO - Update id=5609875 is handled. Duration 176 ms by bot id=8046904407
+2025-09-12 16:35:59,850 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:35:59,850 - __main__ - INFO - Остановка бота...
+2025-09-12 16:35:59,851 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:35:59,851 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:36:00,102 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:36:00,102 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:36:00,102 - __main__ - INFO - Бот остановлен
+2025-09-12 16:36:00,103 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:36:00,103 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:36:02,419 - __main__ - INFO - Запуск бота...
+2025-09-12 16:36:02,419 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:36:02,419 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:36:02,420 - link_checker - INFO - Нет активных ссылок для проверки
+2025-09-12 16:36:02,420 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:36:02,420 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:36:02,421 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:36:02,421 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:36:02,421 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:36:02,931 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:36:05,498 - aiogram.event - INFO - Update id=5609876 is handled. Duration 318 ms by bot id=8046904407
+2025-09-12 16:36:06,744 - aiogram.event - INFO - Update id=5609877 is handled. Duration 164 ms by bot id=8046904407
+2025-09-12 16:36:07,930 - aiogram.event - INFO - Update id=5609878 is handled. Duration 113 ms by bot id=8046904407
+2025-09-12 16:36:17,721 - aiogram.event - INFO - Update id=5609879 is handled. Duration 150 ms by bot id=8046904407
+2025-09-12 16:36:21,616 - aiogram.event - INFO - Update id=5609880 is handled. Duration 136 ms by bot id=8046904407
+2025-09-12 16:36:23,129 - aiogram.event - INFO - Update id=5609881 is handled. Duration 162 ms by bot id=8046904407
+2025-09-12 16:36:24,961 - aiogram.event - INFO - Update id=5609882 is handled. Duration 116 ms by bot id=8046904407
+2025-09-12 16:36:26,931 - aiogram.event - INFO - Update id=5609883 is handled. Duration 150 ms by bot id=8046904407
+2025-09-12 16:38:49,248 - aiogram.event - INFO - Update id=5609884 is handled. Duration 149 ms by bot id=8046904407
+2025-09-12 16:38:50,614 - aiogram.event - INFO - Update id=5609885 is handled. Duration 160 ms by bot id=8046904407
+2025-09-12 16:38:54,279 - aiogram.event - INFO - Update id=5609886 is handled. Duration 116 ms by bot id=8046904407
+2025-09-12 16:39:35,082 - aiogram.event - INFO - Update id=5609887 is handled. Duration 183 ms by bot id=8046904407
+2025-09-12 16:39:36,048 - aiogram.event - INFO - Update id=5609888 is handled. Duration 135 ms by bot id=8046904407
+2025-09-12 16:39:45,122 - aiogram.event - INFO - Update id=5609889 is handled. Duration 206 ms by bot id=8046904407
+2025-09-12 16:39:56,263 - aiogram.event - INFO - Update id=5609890 is handled. Duration 146 ms by bot id=8046904407
+2025-09-12 16:40:00,988 - aiogram.event - INFO - Update id=5609891 is handled. Duration 112 ms by bot id=8046904407
+2025-09-12 16:40:06,508 - aiogram.event - INFO - Update id=5609892 is handled. Duration 149 ms by bot id=8046904407
+2025-09-12 16:40:09,905 - aiogram.event - INFO - Update id=5609893 is handled. Duration 115 ms by bot id=8046904407
+2025-09-12 16:40:17,469 - aiogram.event - INFO - Update id=5609894 is handled. Duration 151 ms by bot id=8046904407
+2025-09-12 16:40:18,625 - aiogram.event - INFO - Update id=5609895 is handled. Duration 127 ms by bot id=8046904407
+2025-09-12 16:40:30,651 - aiogram.event - INFO - Update id=5609896 is handled. Duration 118 ms by bot id=8046904407
+2025-09-12 16:40:35,152 - aiogram.event - INFO - Update id=5609897 is handled. Duration 209 ms by bot id=8046904407
+2025-09-12 16:42:23,766 - aiogram.event - INFO - Update id=5609898 is handled. Duration 359 ms by bot id=8046904407
+2025-09-12 16:43:21,029 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:43:21,029 - __main__ - INFO - Остановка бота...
+2025-09-12 16:43:21,030 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:43:21,030 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:43:21,293 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:43:21,293 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:43:21,293 - __main__ - INFO - Бот остановлен
+2025-09-12 16:43:21,293 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:43:21,294 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:43:23,650 - __main__ - INFO - Запуск бота...
+2025-09-12 16:43:23,650 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:43:23,650 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:43:23,651 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:43:23,652 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:43:23,654 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:43:23,654 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:43:24,106 - link_checker - INFO - Ссылка https://apps.apple.com/us/app/organizer-success-planner/id6741769588?uo=4 вернула статус: 404
+2025-09-12 16:43:24,110 - link_checker - WARNING - Приложение забанено: Органайзер 1 (https://apps.apple.com/us/app/organizer-success-planner/id6741769588?uo=4)
+2025-09-12 16:43:24,112 - link_checker - INFO - Отправка уведомлений 2 пользователям о 1 забаненных приложениях
+2025-09-12 16:43:24,142 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:43:24,679 - link_checker - ERROR - Ошибка отправки уведомления пользователю 7380924892: Telegram server says - Forbidden: bot can't initiate conversation with a user
+2025-09-12 16:43:24,679 - link_checker - INFO - Найдено и обработано 1 забаненных приложений
+2025-09-12 16:43:24,679 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:43:28,637 - aiogram.event - INFO - Update id=5609899 is handled. Duration 155 ms by bot id=8046904407
+2025-09-12 16:44:21,288 - aiogram.event - INFO - Update id=5609900 is handled. Duration 237 ms by bot id=8046904407
+2025-09-12 16:44:22,260 - aiogram.event - INFO - Update id=5609901 is handled. Duration 114 ms by bot id=8046904407
+2025-09-12 16:44:25,721 - aiogram.event - INFO - Update id=5609902 is handled. Duration 147 ms by bot id=8046904407
+2025-09-12 16:44:30,056 - aiogram.event - INFO - Update id=5609903 is handled. Duration 197 ms by bot id=8046904407
+2025-09-12 16:44:33,065 - aiogram.event - INFO - Update id=5609904 is handled. Duration 174 ms by bot id=8046904407
+2025-09-12 16:44:33,977 - aiogram.event - INFO - Update id=5609905 is handled. Duration 133 ms by bot id=8046904407
+2025-09-12 16:44:35,391 - aiogram.event - INFO - Update id=5609906 is handled. Duration 153 ms by bot id=8046904407
+2025-09-12 16:44:50,684 - aiogram.event - INFO - Update id=5609907 is handled. Duration 154 ms by bot id=8046904407
+2025-09-12 16:46:40,603 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:46:40,603 - __main__ - INFO - Остановка бота...
+2025-09-12 16:46:40,603 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:46:40,603 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:46:40,860 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:46:40,860 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:46:40,860 - __main__ - INFO - Бот остановлен
+2025-09-12 16:46:40,860 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:46:40,861 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:46:43,336 - __main__ - INFO - Запуск бота...
+2025-09-12 16:46:43,336 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:46:43,336 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:46:43,338 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:46:43,338 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:46:43,343 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:46:43,343 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:46:43,844 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:46:43,844 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:46:43,844 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:46:43,844 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:46:43,975 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:46:46,410 - aiogram.event - INFO - Update id=5609908 is handled. Duration 565 ms by bot id=8046904407
+2025-09-12 16:46:48,313 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:46:48,565 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:46:48,565 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:46:48,698 - aiogram.event - INFO - Update id=5609909 is handled. Duration 667 ms by bot id=8046904407
+2025-09-12 16:46:53,598 - aiogram.event - INFO - Update id=5609910 is handled. Duration 146 ms by bot id=8046904407
+2025-09-12 16:49:21,739 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:49:21,739 - __main__ - INFO - Остановка бота...
+2025-09-12 16:49:21,740 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:49:21,740 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:49:22,002 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:49:22,002 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:49:22,002 - __main__ - INFO - Бот остановлен
+2025-09-12 16:49:22,002 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:49:22,003 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:49:24,483 - __main__ - INFO - Запуск бота...
+2025-09-12 16:49:24,484 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:49:24,484 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:49:24,485 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:49:24,485 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:49:24,488 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:49:24,488 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:49:24,885 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:49:24,886 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:49:24,886 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:49:24,886 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:49:45,117 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:49:45,117 - __main__ - INFO - Остановка бота...
+2025-09-12 16:49:45,374 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:49:45,374 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:49:45,374 - __main__ - INFO - Бот остановлен
+2025-09-12 16:49:45,375 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:49:48,866 - __main__ - INFO - Запуск бота...
+2025-09-12 16:49:48,867 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:49:48,867 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:49:48,868 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:49:48,870 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:49:48,871 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:49:48,871 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:49:49,227 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:49:49,227 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:49:49,227 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:49:49,227 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:50:10,160 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:50:10,160 - __main__ - INFO - Остановка бота...
+2025-09-12 16:50:10,414 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:50:10,414 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:50:10,414 - __main__ - INFO - Бот остановлен
+2025-09-12 16:50:22,806 - __main__ - INFO - Запуск бота...
+2025-09-12 16:50:22,806 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:50:22,806 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:50:22,807 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:50:22,809 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:50:22,811 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:50:22,811 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:50:23,191 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:50:23,191 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:50:23,191 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:50:23,191 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:50:44,230 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:50:44,230 - __main__ - INFO - Остановка бота...
+2025-09-12 16:50:44,485 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:50:44,485 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:50:44,485 - __main__ - INFO - Бот остановлен
+2025-09-12 16:51:24,059 - __main__ - INFO - Запуск бота...
+2025-09-12 16:51:24,059 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:51:24,059 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:51:24,060 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:51:24,060 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:51:24,063 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:51:24,063 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:51:24,430 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:51:24,430 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:51:24,430 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:51:24,430 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:51:39,653 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:51:39,654 - __main__ - INFO - Остановка бота...
+2025-09-12 16:51:39,917 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:51:39,917 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:51:39,917 - __main__ - INFO - Бот остановлен
+2025-09-12 16:51:48,643 - __main__ - INFO - Запуск бота...
+2025-09-12 16:51:48,643 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:51:48,643 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:51:48,644 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:51:48,645 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:51:48,647 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:51:48,647 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:51:49,023 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:51:49,023 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:51:49,023 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:51:49,023 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:52:10,079 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:52:10,079 - __main__ - INFO - Остановка бота...
+2025-09-12 16:52:10,331 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:52:10,332 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:52:10,332 - __main__ - INFO - Бот остановлен
+2025-09-12 16:52:29,812 - __main__ - INFO - Запуск бота...
+2025-09-12 16:52:29,813 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:52:29,813 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:52:29,814 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:52:29,814 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:52:29,817 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:52:29,817 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:52:30,386 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:52:30,386 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:52:30,386 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:52:30,386 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:52:46,908 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:52:46,908 - __main__ - INFO - Остановка бота...
+2025-09-12 16:52:47,167 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:52:47,167 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:52:47,167 - __main__ - INFO - Бот остановлен
+2025-09-12 16:52:47,168 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:52:49,449 - __main__ - INFO - Запуск бота...
+2025-09-12 16:52:49,450 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:52:49,450 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:52:49,451 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:52:49,451 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:52:49,454 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:52:49,454 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:52:49,837 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:52:49,837 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:52:49,837 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:52:49,837 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:52:55,939 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:52:55,940 - __main__ - INFO - Остановка бота...
+2025-09-12 16:52:56,201 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:52:56,201 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:52:56,201 - __main__ - INFO - Бот остановлен
+2025-09-12 16:52:56,202 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 16:53:15,646 - __main__ - INFO - Запуск бота...
+2025-09-12 16:53:15,647 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:53:15,647 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:53:15,648 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:53:15,648 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:53:15,651 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:53:15,651 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:53:16,030 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:53:16,030 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:53:16,030 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:53:16,031 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:53:23,464 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:53:23,465 - __main__ - INFO - Остановка бота...
+2025-09-12 16:53:23,720 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:53:23,720 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:53:23,720 - __main__ - INFO - Бот остановлен
+2025-09-12 16:53:42,396 - __main__ - INFO - Запуск бота...
+2025-09-12 16:53:42,396 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 16:53:42,396 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 16:53:42,397 - __main__ - INFO - База данных инициализирована
+2025-09-12 16:53:42,398 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:53:42,400 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 16:53:42,401 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 16:53:42,770 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:53:42,770 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:53:42,770 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 16:53:42,770 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 16:53:43,064 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:53:43,548 - aiogram.event - INFO - Update id=5609922 is handled. Duration 382 ms by bot id=8046904407
+2025-09-12 16:53:43,578 - aiogram.event - INFO - Update id=5609920 is handled. Duration 411 ms by bot id=8046904407
+2025-09-12 16:53:43,605 - aiogram.event - INFO - Update id=5609930 is handled. Duration 433 ms by bot id=8046904407
+2025-09-12 16:53:43,623 - aiogram.event - INFO - Update id=5609923 is handled. Duration 456 ms by bot id=8046904407
+2025-09-12 16:53:43,661 - aiogram.event - INFO - Update id=5609924 is handled. Duration 493 ms by bot id=8046904407
+2025-09-12 16:53:43,684 - aiogram.event - INFO - Update id=5609913 is handled. Duration 519 ms by bot id=8046904407
+2025-09-12 16:53:43,713 - aiogram.event - INFO - Update id=5609919 is handled. Duration 547 ms by bot id=8046904407
+2025-09-12 16:53:43,762 - aiogram.event - INFO - Update id=5609928 is handled. Duration 590 ms by bot id=8046904407
+2025-09-12 16:53:43,784 - aiogram.event - INFO - Update id=5609929 is handled. Duration 612 ms by bot id=8046904407
+2025-09-12 16:53:43,792 - aiogram.event - INFO - Update id=5609918 is handled. Duration 626 ms by bot id=8046904407
+2025-09-12 16:53:43,871 - aiogram.event - INFO - Update id=5609917 is handled. Duration 705 ms by bot id=8046904407
+2025-09-12 16:53:43,872 - aiogram.event - INFO - Update id=5609927 is handled. Duration 704 ms by bot id=8046904407
+2025-09-12 16:53:43,886 - aiogram.event - INFO - Update id=5609915 is handled. Duration 721 ms by bot id=8046904407
+2025-09-12 16:53:43,890 - aiogram.event - INFO - Update id=5609921 is handled. Duration 723 ms by bot id=8046904407
+2025-09-12 16:53:43,944 - aiogram.event - INFO - Update id=5609931 is handled. Duration 772 ms by bot id=8046904407
+2025-09-12 16:53:43,948 - aiogram.event - INFO - Update id=5609911 is handled. Duration 783 ms by bot id=8046904407
+2025-09-12 16:53:43,991 - aiogram.event - INFO - Update id=5609926 is handled. Duration 823 ms by bot id=8046904407
+2025-09-12 16:53:44,019 - aiogram.event - INFO - Update id=5609925 is handled. Duration 852 ms by bot id=8046904407
+2025-09-12 16:53:44,041 - aiogram.event - INFO - Update id=5609912 is handled. Duration 877 ms by bot id=8046904407
+2025-09-12 16:53:44,076 - aiogram.event - INFO - Update id=5609916 is handled. Duration 910 ms by bot id=8046904407
+2025-09-12 16:53:44,154 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:53:44,400 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:53:44,400 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:53:44,522 - aiogram.event - INFO - Update id=5609914 is handled. Duration 1357 ms by bot id=8046904407
+2025-09-12 16:53:48,041 - aiogram.event - INFO - Update id=5609932 is handled. Duration 129 ms by bot id=8046904407
+2025-09-12 16:53:52,865 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 16:53:53,242 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 16:53:53,242 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 16:53:53,367 - aiogram.event - INFO - Update id=5609933 is handled. Duration 2601 ms by bot id=8046904407
+2025-09-12 16:54:00,453 - aiogram.event - INFO - Update id=5609934 is handled. Duration 579 ms by bot id=8046904407
+2025-09-12 16:57:24,353 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 16:57:24,354 - __main__ - INFO - Остановка бота...
+2025-09-12 16:57:24,354 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 16:57:24,354 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 16:57:24,615 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 16:57:24,615 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 16:57:24,615 - __main__ - INFO - Бот остановлен
+2025-09-12 16:57:24,615 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 16:57:24,616 - __main__ - INFO - Программа прервана пользователем
+2025-09-12 17:01:10,304 - __main__ - INFO - Команды бота установлены
+2025-09-12 17:01:10,304 - __main__ - INFO - Запуск бота...
+2025-09-12 17:01:10,304 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-09-12 17:01:10,304 - link_checker - INFO - Начало проверки всех ссылок...
+2025-09-12 17:01:10,305 - __main__ - INFO - База данных инициализирована
+2025-09-12 17:01:10,306 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 17:01:10,306 - __main__ - INFO - Бот успешно запущен!
+2025-09-12 17:01:10,306 - aiogram.dispatcher - INFO - Start polling
+2025-09-12 17:01:10,431 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 17:01:10,668 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 17:01:10,668 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 17:01:10,668 - link_checker - INFO - Забаненных приложений не найдено
+2025-09-12 17:01:10,668 - link_checker - INFO - Следующая проверка через 3 часов
+2025-09-12 17:01:18,614 - aiogram.event - INFO - Update id=5609935 is handled. Duration 418 ms by bot id=8046904407
+2025-09-12 17:01:27,248 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 17:01:27,608 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 17:01:27,608 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 17:01:27,896 - aiogram.event - INFO - Update id=5609936 is handled. Duration 1018 ms by bot id=8046904407
+2025-09-12 17:01:30,399 - aiogram.event - INFO - Update id=5609937 is handled. Duration 137 ms by bot id=8046904407
+2025-09-12 17:01:35,000 - aiogram.event - INFO - Update id=5609938 is handled. Duration 147 ms by bot id=8046904407
+2025-09-12 17:01:39,638 - aiogram.event - INFO - Update id=5609939 is handled. Duration 120 ms by bot id=8046904407
+2025-09-12 17:02:21,169 - aiogram.event - INFO - Update id=5609940 is handled. Duration 288 ms by bot id=8046904407
+2025-09-12 17:02:28,067 - aiogram.event - INFO - Update id=5609941 is handled. Duration 228 ms by bot id=8046904407
+2025-09-12 17:02:30,683 - aiogram.event - INFO - Update id=5609942 is handled. Duration 175 ms by bot id=8046904407
+2025-09-12 17:04:10,365 - aiogram.event - INFO - Update id=5609943 is handled. Duration 154 ms by bot id=8046904407
+2025-09-12 17:13:40,889 - link_checker - INFO - Проверка 1 ссылок...
+2025-09-12 17:13:41,259 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 200
+2025-09-12 17:13:41,259 - link_checker - INFO - Приложение доступно: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-09-12 17:13:41,496 - aiogram.event - INFO - Update id=5609944 is handled. Duration 964 ms by bot id=8046904407
+2025-09-12 17:34:08,931 - aiogram.dispatcher - INFO - Polling stopped
+2025-09-12 17:34:08,931 - __main__ - INFO - Остановка бота...
+2025-09-12 17:34:08,931 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-09-12 17:34:08,931 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-09-12 17:34:09,183 - link_checker - INFO - Остановка мониторинга ссылок
+2025-09-12 17:34:09,183 - __main__ - INFO - Мониторинг остановлен
+2025-09-12 17:34:09,183 - __main__ - INFO - Бот остановлен
+2025-09-12 17:34:09,184 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-09-12 17:34:09,184 - __main__ - INFO - Программа прервана пользователем
+2025-10-30 15:16:07,037 - __main__ - INFO - Команды бота установлены
+2025-10-30 15:16:07,037 - __main__ - INFO - Запуск бота...
+2025-10-30 15:16:07,038 - link_checker - INFO - Запуск мониторинга ссылок. Интервал проверки: 3 часов
+2025-10-30 15:16:07,038 - link_checker - INFO - Начало проверки всех ссылок...
+2025-10-30 15:16:07,039 - __main__ - INFO - База данных инициализирована
+2025-10-30 15:16:07,039 - link_checker - INFO - Проверка 1 ссылок...
+2025-10-30 15:16:07,040 - __main__ - INFO - Бот успешно запущен!
+2025-10-30 15:16:07,040 - aiogram.dispatcher - INFO - Start polling
+2025-10-30 15:16:07,125 - aiogram.dispatcher - INFO - Run polling for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-10-30 15:16:07,411 - link_checker - INFO - Ссылка https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463 вернула статус: 404
+2025-10-30 15:16:07,416 - link_checker - WARNING - Приложение забанено: Наша прила 1 (https://apps.apple.com/ru/app/%D0%BE%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D0%BA-%D0%B7%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B0-%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D0%B5/id6749573463)
+2025-10-30 15:16:07,418 - link_checker - INFO - Отправка уведомлений 2 пользователям о 1 забаненных приложениях
+2025-10-30 15:16:08,225 - link_checker - INFO - Найдено и обработано 1 забаненных приложений
+2025-10-30 15:16:08,225 - link_checker - INFO - Следующая проверка через 3 часов
+2025-10-30 15:16:24,819 - aiogram.event - INFO - Update id=5609945 is handled. Duration 117 ms by bot id=8046904407
+2025-10-30 15:16:33,835 - aiogram.dispatcher - INFO - Polling stopped
+2025-10-30 15:16:33,836 - __main__ - INFO - Остановка бота...
+2025-10-30 15:16:33,836 - aiogram.dispatcher - ERROR - Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2025-10-30 15:16:33,836 - aiogram.dispatcher - WARNING - Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8046904407)
+2025-10-30 15:16:34,087 - link_checker - INFO - Остановка мониторинга ссылок
+2025-10-30 15:16:34,088 - __main__ - INFO - Мониторинг остановлен
+2025-10-30 15:16:34,088 - __main__ - INFO - Бот остановлен
+2025-10-30 15:16:34,088 - aiogram.dispatcher - INFO - Polling stopped for bot @app_store_parse_bot id=8046904407 - 'AppParser'
+2025-10-30 15:16:34,089 - __main__ - INFO - Программа прервана пользователем

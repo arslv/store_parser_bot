@@ -24,7 +24,7 @@ class DatabaseManager:
                 )
             """)
 
-            # Таблица ссылок на приложения
+            # Таблица ссылок на приложения (без поля provider)
             await db.execute("""
                 CREATE TABLE IF NOT EXISTS app_links (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,7 +33,6 @@ class DatabaseManager:
                     company TEXT,
                     geo TEXT,
                     topic TEXT,
-                    provider TEXT,
                     is_banned BOOLEAN DEFAULT FALSE,
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     created_by INTEGER,
@@ -89,14 +88,14 @@ class DatabaseManager:
     async def add_app_link(self, link: str, name: str, created_by: int,
                            company: str = None, geo: str = None,
                            topic: str = None, provider: str = None) -> bool:
-        """Добавление ссылки на приложение"""
+        """Добавление ссылки на приложение (provider игнорируется для обратной совместимости)"""
         try:
             async with aiosqlite.connect(self.db_path) as db:
                 await db.execute("""
                     INSERT INTO app_links 
-                    (link, name, company, geo, topic, provider, created_by) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                """, (link, name, company, geo, topic, provider, created_by))
+                    (link, name, company, geo, topic, created_by) 
+                    VALUES (?, ?, ?, ?, ?, ?)
+                """, (link, name, company, geo, topic, created_by))
                 await db.commit()
                 return True
         except Exception as e:
@@ -130,7 +129,7 @@ class DatabaseManager:
         try:
             async with aiosqlite.connect(self.db_path) as db:
                 cursor = await db.execute("""
-                    SELECT id, link, name, company, geo, topic, provider, 
+                    SELECT id, link, name, company, geo, topic, 
                            is_banned, created_at, last_checked
                     FROM app_links 
                     ORDER BY created_at DESC
@@ -148,7 +147,7 @@ class DatabaseManager:
         try:
             async with aiosqlite.connect(self.db_path) as db:
                 cursor = await db.execute("""
-                    SELECT id, link, name, company, geo, topic, provider
+                    SELECT id, link, name, company, geo, topic
                     FROM app_links 
                     WHERE is_banned = FALSE
                     ORDER BY created_at DESC

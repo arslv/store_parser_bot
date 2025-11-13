@@ -14,31 +14,26 @@ from config import UserRole
 router = Router()
 
 
-# Состояния для FSM
-class AddLinkStates(StatesGroup):
-    waiting_for_link = State()
-    waiting_for_name = State()
-    waiting_for_company = State()
-    waiting_for_geo = State()
-    waiting_for_topic = State()
-    waiting_for_provider = State()
-
-
+# Состояния для FSM (больше не используются, оставлены для совместимости)
 class RemoveLinkStates(StatesGroup):
-    waiting_for_indices = State()
+    pass
+
+
+class AddLinkStates(StatesGroup):
+    pass
 
 
 class PromoteAdminStates(StatesGroup):
-    waiting_for_user = State()
+    pass
 
 
 # Регулярное выражение для проверки URL
 URL_PATTERN = re.compile(
-    r'^https?://'  # http:// or https://
-    r'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,6}\.?|'  # domain...
-    r'localhost|'  # localhost...
-    r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})'  # ...or ip
-    r'(?::\d+)?'  # optional port
+    r'^https?://'
+    r'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,6}\.?|'
+    r'localhost|'
+    r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})'
+    r'(?::\d+)?'
     r'(?:/?|[/?]\S+)$', re.IGNORECASE)
 
 
@@ -47,166 +42,440 @@ def is_valid_url(url: str) -> bool:
     return bool(URL_PATTERN.match(url))
 
 
-# ВАЖНО: Команды должны быть ПЕРЕД обработчиками состояний!
+def parse_app_data(text: str) -> dict:
+    """
+    Парсинг данных приложения из строки формата:
+    ссылка | название | компания | гео | тематика
+    Компания, гео и тематика опциональны
+    """
+    parts = [p.strip() for p in text.split('|')]
+
+    if len(parts) < 2:
+        return None
+
+    result = {
+        'link': parts[0] if len(parts) > 0 else None,
+        'name': parts[1] if len(parts) > 1 else None,
+        'company': parts[2] if len(parts) > 2 and parts[2] else None,
+        'geo': parts[3] if len(parts) > 3 and parts[3] else None,
+        'topic': parts[4] if len(parts) > 4 and parts[4] else None,
+    }
+
+    return result
+
+
+# ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ ОБРАБОТКИ КОМАНД
+
+async def process_add_link_direct(message: Message, params: str, db: DatabaseManager):
+    """Обработка добавления ссылки напрямую из команды"""
+    data = parse_app_data(params.strip())
+
+    if not data:
+        await message.answer(
+            "❌ Неверный формат\n\n"
+            "Используйте: <code>/add_link ссылка | название | компания | гео | тематика</code>",
+            parse_mode='HTML'
+        )
+        return
+
+    if not is_valid_url(data['link']):
+        await message.answer("❌ Неверный формат ссылки")
+        return
+
+    if not data['name']:
+        await message.answer("❌ Название обязательно")
+        return
+
+    check_msg = await message.answer("🔄 Проверяю доступность...")
+
+    from link_checker import LinkChecker
+    link_checker = LinkChecker(db, None)
+
+    try:
+        link, status_code = await link_checker.check_single_link(data['link'])
+
+        if status_code == 200:
+            success = await db.add_app_link(
+                link=data['link'],
+                name=data['name'],
+                created_by=message.from_user.id,
+                company=data.get('company'),
+                geo=data.get('geo'),
+                topic=data.get('topic'),
+                provider=None
+            )
+
+            if success:
+                msg = "✅ <b>Добавлено</b>\n\n"
+                msg += f"📱 {data['name']}\n"
+                if data.get('company'):
+                    msg += f"🏢 {data['company']}\n"
+                if data.get('geo'):
+                    msg += f"🌍 {data['geo']}\n"
+                if data.get('topic'):
+                    msg += f"📂 {data['topic']}\n"
+                msg += f"📊 Статус: ✅ Доступно (HTTP {status_code})"
+
+                await check_msg.edit_text(msg, parse_mode='HTML')
+            else:
+                await check_msg.edit_text(
+                    "❌ <b>Ошибка добавления</b>\n\n"
+                    "Эта ссылка уже существует в базе данных",
+                    parse_mode='HTML'
+                )
+
+        elif status_code == 404:
+            success = await db.add_app_link(
+                link=data['link'],
+                name=data['name'],
+                created_by=message.from_user.id,
+                company=data.get('company'),
+                geo=data.get('geo'),
+                topic=data.get('topic'),
+                provider=None
+            )
+
+            if success:
+                await db.update_link_status(data['link'], True)
+
+                msg = "⚠️ <b>Добавлено (заблокировано)</b>\n\n"
+                msg += f"📱 {data['name']}\n"
+                if data.get('company'):
+                    msg += f"🏢 {data['company']}\n"
+                if data.get('geo'):
+                    msg += f"🌍 {data['geo']}\n"
+                if data.get('topic'):
+                    msg += f"📂 {data['topic']}\n"
+                msg += f"📊 Статус: 🚫 Заблокировано (HTTP 404)"
+
+                await check_msg.edit_text(msg, parse_mode='HTML')
+            else:
+                await check_msg.edit_text(
+                    "❌ <b>Ошибка добавления</b>\n\n"
+                    "Эта ссылка уже существует в базе данных",
+                    parse_mode='HTML'
+                )
+
+        else:
+            success = await db.add_app_link(
+                link=data['link'],
+                name=data['name'],
+                created_by=message.from_user.id,
+                company=data.get('company'),
+                geo=data.get('geo'),
+                topic=data.get('topic'),
+                provider=None
+            )
+
+            if success:
+                status_text = "Ошибка соединения" if status_code == 0 else f"HTTP {status_code}"
+
+                msg = "⚠️ <b>Добавлено (с предупреждением)</b>\n\n"
+                msg += f"📱 {data['name']}\n"
+                if data.get('company'):
+                    msg += f"🏢 {data['company']}\n"
+                if data.get('geo'):
+                    msg += f"🌍 {data['geo']}\n"
+                if data.get('topic'):
+                    msg += f"📂 {data['topic']}\n"
+                msg += f"📊 Статус: ⚠️ {status_text}"
+
+                await check_msg.edit_text(msg, parse_mode='HTML')
+            else:
+                await check_msg.edit_text("❌ Ошибка добавления")
+
+    except Exception as e:
+        success = await db.add_app_link(
+            link=data['link'],
+            name=data['name'],
+            created_by=message.from_user.id,
+            company=data.get('company'),
+            geo=data.get('geo'),
+            topic=data.get('topic'),
+            provider=None
+        )
+
+        if success:
+            msg = "⚠️ <b>Добавлено (ошибка проверки)</b>\n\n"
+            msg += f"📱 {data['name']}\n"
+            msg += f"📊 Статус: ❌ Ошибка проверки"
+            await check_msg.edit_text(msg, parse_mode='HTML')
+        else:
+            await check_msg.edit_text("❌ Ошибка добавления")
+
+        print(f"Ошибка при проверке ссылки: {e}")
+
+
+async def process_promote_admin_direct(message: Message, user_id_str: str, db: DatabaseManager):
+    """Обработка назначения администратора напрямую из команды"""
+    try:
+        if not user_id_str.strip().isdigit():
+            await message.answer(
+                "❌ ID должен быть числом\n"
+                "Пример: <code>/promote_admin 123456789</code>",
+                parse_mode='HTML'
+            )
+            return
+
+        user_id = int(user_id_str.strip())
+
+        current_role = await db.get_user_role(user_id)
+
+        if current_role == UserRole.OWNER:
+            await message.answer("❌ Пользователь уже владелец")
+            return
+
+        if current_role == UserRole.ADMIN:
+            await message.answer("❌ Пользователь уже администратор")
+            return
+
+        if current_role is None:
+            await db.add_user(user_id, None, None, UserRole.ADMIN)
+
+            from bot_commands import BotCommandsManager
+            commands_manager = BotCommandsManager(message.bot, db)
+            await commands_manager.set_user_commands_by_role(user_id)
+
+            await message.answer(f"✅ Пользователь {user_id} назначен администратором")
+        else:
+            success = await db.update_user_role(user_id, UserRole.ADMIN)
+            if success:
+                from bot_commands import BotCommandsManager
+                commands_manager = BotCommandsManager(message.bot, db)
+                await commands_manager.set_user_commands_by_role(user_id)
+
+                await message.answer(f"✅ Пользователь {user_id} назначен администратором")
+            else:
+                await message.answer("❌ Ошибка назначения")
+
+    except ValueError:
+        await message.answer(
+            "❌ Неверный формат\n"
+            "Пример: <code>/promote_admin 123456789</code>",
+            parse_mode='HTML'
+        )
+        return
+    except Exception as e:
+        await message.answer("❌ Ошибка назначения")
+        print(f"Ошибка при назначении админа: {e}")
+
+
+async def process_remove_links_direct(message: Message, indices_text: str, db: DatabaseManager):
+    """Обработка удаления приложений напрямую из команды"""
+    try:
+        indices = [int(x.strip()) for x in indices_text.split()]
+
+        links = await db.get_all_app_links()
+
+        if not links:
+            await message.answer("❌ Нет приложений для удаления")
+            return
+
+        invalid_indices = [i for i in indices if i < 1 or i > len(links)]
+        if invalid_indices:
+            await message.answer(
+                f"❌ Неверные номера: {', '.join(map(str, invalid_indices))}\n"
+                f"Доступно: 1-{len(links)}\n\n"
+                "Пример: <code>/remove_link 1 3 5</code>",
+                parse_mode='HTML'
+            )
+            return
+
+        unique_indices = sorted(set(indices), reverse=True)
+
+        removed_apps = []
+        failed_removals = []
+
+        for index in unique_indices:
+            link_to_remove = links[index - 1]
+            success = await db.remove_app_link(link_to_remove['link'])
+
+            if success:
+                removed_apps.append(f"{index}. {link_to_remove['name']}")
+            else:
+                failed_removals.append(f"{index}. {link_to_remove['name']}")
+
+        response = ""
+
+        if removed_apps:
+            response += "✅ <b>Удалено:</b>\n"
+            response += "\n".join(removed_apps)
+
+        if failed_removals:
+            if response:
+                response += "\n\n"
+            response += "❌ <b>Ошибка удаления:</b>\n"
+            response += "\n".join(failed_removals)
+
+        if not response:
+            response = "❌ Не удалось удалить"
+
+        await message.answer(response, parse_mode='HTML')
+
+    except ValueError:
+        await message.answer(
+            "❌ Неверный формат\n\n"
+            "Пример: <code>/remove_link 1 3 5</code>",
+            parse_mode='HTML'
+        )
+        return
+    except Exception as e:
+        await message.answer("❌ Ошибка удаления")
+        print(f"Ошибка при удалении: {e}")
+
+
+# КОМАНДЫ
 
 @router.message(Command("start"))
 async def cmd_start(message: Message, db: DatabaseManager):
     """Обработчик команды /start"""
     user = message.from_user
 
-    # Добавляем пользователя в базу если его нет
     await db.add_user(
         telegram_id=user.id,
         username=user.username,
         full_name=user.full_name
     )
 
-    # Получаем роль пользователя
     user_role = await db.get_user_role(user.id)
 
-    # Обновляем команды пользователя на основе его роли
     from bot_commands import BotCommandsManager
     commands_manager = BotCommandsManager(message.bot, db)
     await commands_manager.set_user_commands_by_role(user.id)
 
     welcome_text = f"👋 Привет, {user.first_name}!\n\n"
-    welcome_text += "🤖 Я бот для мониторинга приложений в App Store.\n\n"
+    welcome_text += "🤖 Бот для мониторинга приложений в App Store\n\n"
 
     if user_role == UserRole.OWNER:
-        welcome_text += "👑 <b>Ваша роль:</b> Владелец\n"
-        welcome_text += "🔧 <b>Доступные команды:</b>\n"
-        welcome_text += "• /add_link - Добавить ссылку на приложение\n"
-        welcome_text += "• /remove_link - Удалить ссылку\n"
-        welcome_text += "• /show_all - Показать все ссылки\n"
-        welcome_text += "• /check_now - Принудительная проверка всех ссылок\n"
-        welcome_text += "• /promote_admin - Назначить администратора"
+        welcome_text += "👑 <b>Роль:</b> Владелец\n"
+        welcome_text += "📋 <b>Команды:</b>\n"
+        welcome_text += "/add_link • /remove_link • /show_all\n"
+        welcome_text += "/check_now • /promote_admin"
     elif user_role == UserRole.ADMIN:
-        welcome_text += "⚡ <b>Ваша роль:</b> Администратор\n"
-        welcome_text += "🔧 <b>Доступные команды:</b>\n"
-        welcome_text += "• /add_link - Добавить ссылку на приложение\n"
-        welcome_text += "• /remove_link - Удалить ссылку\n"
-        welcome_text += "• /show_all - Показать все ссылки\n"
-        welcome_text += "• /check_now - Принудительная проверка всех ссылок"
+        welcome_text += "⚡ <b>Роль:</b> Администратор\n"
+        welcome_text += "📋 <b>Команды:</b>\n"
+        welcome_text += "/add_link • /remove_link\n"
+        welcome_text += "/show_all • /check_now"
     else:
-        welcome_text += "👤 <b>Ваша роль:</b> Пользователь\n"
-        welcome_text += "📱 Вы будете получать уведомления о заблокированных приложениях."
-
-    welcome_text += "\n\n💡 <b>Совет:</b> Введите <code>/</code> чтобы увидеть все доступные команды в меню!"
+        welcome_text += "👤 <b>Роль:</b> Пользователь\n"
+        welcome_text += "📱 Вы получаете уведомления о заблокированных приложениях"
 
     await message.answer(welcome_text, parse_mode='HTML')
 
 
 @router.message(Command("cancel"))
 async def cmd_cancel(message: Message, state: FSMContext):
-    """Отмена текущей операции - ВАЖНО: должна быть перед всеми состояниями!"""
-    current_state = await state.get_state()
+    """Отмена текущей операции (больше не используется, но оставлена для совместимости)"""
     await state.clear()
-
-    if current_state:
-        await message.answer("❌ Операция отменена.")
-    else:
-        await message.answer("❌ Нет активных операций для отмены.")
+    await message.answer("✅ Все операции очищены")
 
 
 @router.message(Command("add_link"))
-async def cmd_add_link(message: Message, state: FSMContext, db: DatabaseManager):
-    """Начало добавления новой ссылки"""
-    # Проверяем права
+async def cmd_add_link(message: Message, db: DatabaseManager):
+    """Добавление новой ссылки в одну команду"""
     checker = PermissionChecker(db)
     if not await checker.can_manage_links(message.from_user.id):
-        await message.answer("❌ У вас недостаточно прав для добавления ссылок.")
+        await message.answer("❌ Недостаточно прав")
         return
 
-    await message.answer(
-        "📎 Отправьте ссылку на приложение в App Store:\n\n"
-        "Пример: https://apps.apple.com/us/app/...\n\n"
-        "Для отмены отправьте /cancel"
-    )
-    await state.set_state(AddLinkStates.waiting_for_link)
+    command_text = message.text.strip()
+
+    if command_text == "/add_link" or len(command_text.split(maxsplit=1)) < 2:
+        help_text = (
+            "📎 <b>Добавление приложения</b>\n\n"
+            "Формат: <code>/add_link ссылка | название | компания | гео | тематика</code>\n\n"
+            "<b>Примеры:</b>\n"
+            "• <code>/add_link https://apps.apple.com/app/id123 | MyApp</code>\n"
+            "• <code>/add_link https://apps.apple.com/app/id123 | MyApp | Apple Inc</code>\n"
+            "• <code>/add_link https://apps.apple.com/app/id123 | MyApp | Apple | US | Finance</code>\n\n"
+            "💡 Компания, гео и тематика — опционально"
+        )
+        await message.answer(help_text, parse_mode='HTML')
+        return
+
+    params = command_text.split(maxsplit=1)[1]
+    await process_add_link_direct(message, params, db)
 
 
 @router.message(Command("remove_link"))
-async def cmd_remove_link(message: Message, state: FSMContext, db: DatabaseManager):
-    """Начало удаления ссылки с показом списка"""
-    # Проверяем права
+async def cmd_remove_link(message: Message, db: DatabaseManager):
+    """Удаление ссылок в одну команду"""
     checker = PermissionChecker(db)
     if not await checker.can_manage_links(message.from_user.id):
-        await message.answer("❌ У вас недостаточно прав для удаления ссылок.")
+        await message.answer("❌ Недостаточно прав")
         return
 
-    # Получаем все ссылки
-    links = await db.get_all_app_links()
+    command_text = message.text.strip()
 
-    if not links:
-        await message.answer("📭 Нет приложений для удаления.")
-        return
+    if command_text == "/remove_link" or len(command_text.split(maxsplit=1)) < 2:
+        links = await db.get_all_app_links()
 
-    # Сохраняем список в состояние для последующего использования
-    await state.update_data(links=links)
+        if not links:
+            await message.answer("📭 Нет приложений")
+            return
 
-    # Формируем список для удаления
-    msg = "🗑 <b>Выберите приложения для удаления</b>\n\n"
-    msg += "Отправьте номера приложений через пробел (например: 1 3 5)\n\n"
+        msg = "🗑 <b>Удаление приложений</b>\n\n"
+        msg += "Формат: <code>/remove_link номера через пробел</code>\n"
+        msg += "Пример: <code>/remove_link 1 3 5</code>\n\n"
 
-    for i, link in enumerate(links, 1):
-        status = "🚫 Заблокировано" if link['is_banned'] else "✅ Активно"
-        company_info = f" ({link['company']})" if link['company'] else ""
+        for i, link in enumerate(links, 1):
+            status = "🚫" if link['is_banned'] else "✅"
+            company_info = f" • {link['company']}" if link['company'] else ""
 
-        msg += f"<b>{i}.</b> {link['name']}{company_info} - {status}\n"
+            msg += f"<b>{i}.</b> {status} {link['name']}{company_info}\n"
 
-        # Если сообщение становится слишком длинным, отправляем часть
-        if len(msg) > 3500:
+            if len(msg) > 3500:
+                await message.answer(msg, parse_mode='HTML')
+                msg = ""
+
+        if msg:
             await message.answer(msg, parse_mode='HTML')
-            msg = ""
+        return
 
-    if msg:
-        msg += "\nДля отмены отправьте /cancel"
-        await message.answer(msg, parse_mode='HTML')
-
-    await state.set_state(RemoveLinkStates.waiting_for_indices)
+    indices_text = command_text.split(maxsplit=1)[1]
+    await process_remove_links_direct(message, indices_text, db)
 
 
 @router.message(Command("show_all"))
 async def cmd_show_all(message: Message, db: DatabaseManager):
     """Показать все ссылки"""
-    # Проверяем права
     checker = PermissionChecker(db)
     if not await checker.can_manage_links(message.from_user.id):
-        await message.answer("❌ У вас недостаточно прав для просмотра ссылок.")
+        await message.answer("❌ Недостаточно прав")
         return
 
     links = await db.get_all_app_links()
 
     if not links:
-        await message.answer("📭 Пока что нет добавленных ссылок.")
+        await message.answer("📭 Нет приложений")
         return
 
     msg = f"📱 <b>Всего приложений:</b> {len(links)}\n\n"
 
     for i, link in enumerate(links, 1):
-        status = "🚫 Заблокировано" if link['is_banned'] else "✅ Активно"
+        status = "🚫" if link['is_banned'] else "✅"
 
-        msg += f"<b>{i}. {link['name']}</b>\n"
-        msg += f"   📊 Статус: {status}\n"
+        msg += f"{status} <b>{i}. {link['name']}</b>\n"
 
+        info_parts = []
         if link['company']:
-            msg += f"   🏢 Компания: {link['company']}\n"
+            info_parts.append(f"🏢 {link['company']}")
         if link['geo']:
-            msg += f"   🌍 География: {link['geo']}\n"
+            info_parts.append(f"🌍 {link['geo']}")
         if link['topic']:
-            msg += f"   📂 Тематика: {link['topic']}\n"
-        if link['provider']:
-            msg += f"   🔗 Провайдер: {link['provider']}\n"
+            info_parts.append(f"📂 {link['topic']}")
 
-        msg += f"   🔗 Ссылка: <code>{link['link']}</code>\n"
+        if info_parts:
+            msg += f"   {' • '.join(info_parts)}\n"
+
+        msg += f"   <code>{link['link']}</code>\n"
 
         if link['last_checked']:
-            msg += f"   ⏰ Проверено: {link['last_checked'][:19].replace('T', ' ')}\n"
+            msg += f"   ⏰ {link['last_checked'][:16].replace('T', ' ')}\n"
 
         msg += "\n"
 
-        # Отправляем сообщение частями, если оно становится слишком длинным
-        if len(msg) > 3500:  # Оставляем место для следующих записей
+        if len(msg) > 3500:
             await message.answer(msg, parse_mode='HTML')
             msg = ""
 
@@ -215,493 +484,86 @@ async def cmd_show_all(message: Message, db: DatabaseManager):
 
 
 @router.message(Command("promote_admin"))
-async def cmd_promote_admin(message: Message, state: FSMContext, db: DatabaseManager):
-    """Назначить администратора (только для владельцев)"""
-    # Проверяем права
+async def cmd_promote_admin(message: Message, db: DatabaseManager):
+    """Назначить администратора в одну команду"""
     checker = PermissionChecker(db)
     if not await checker.can_manage_users(message.from_user.id):
-        await message.answer("❌ У вас недостаточно прав для назначения администраторов.")
+        await message.answer("❌ Недостаточно прав")
         return
 
-    await message.answer(
-        "👑 <b>Назначение администратора</b>\n\n"
-        "Перешлите сообщение от пользователя, которого нужно сделать администратором, "
-        "или отправьте его Telegram ID.\n\n"
-        "Для отмены отправьте /cancel",
-        parse_mode='HTML'
-    )
-    await state.set_state(PromoteAdminStates.waiting_for_user)
+    command_text = message.text.strip()
+
+    if command_text == "/promote_admin" or len(command_text.split()) < 2:
+        help_text = (
+            "👑 <b>Назначение администратора</b>\n\n"
+            "Формат: <code>/promote_admin Telegram_ID</code>\n\n"
+            "<b>Пример:</b> <code>/promote_admin 123456789</code>\n\n"
+            "💡 Узнать ID: @userinfobot"
+        )
+        await message.answer(help_text, parse_mode='HTML')
+        return
+
+    user_id_str = command_text.split()[1]
+    await process_promote_admin_direct(message, user_id_str, db)
 
 
 @router.message(Command("check_now"))
 async def cmd_check_now(message: Message, db: DatabaseManager):
-    """Принудительная проверка всех ссылок (только для админов/владельцев)"""
-    # Проверяем права
+    """Принудительная проверка всех ссылок"""
     checker = PermissionChecker(db)
     if not await checker.can_manage_links(message.from_user.id):
-        await message.answer("❌ У вас недостаточно прав для принудительной проверки ссылок.")
+        await message.answer("❌ Недостаточно прав")
         return
 
-    # Отправляем сообщение о начале проверки
-    status_msg = await message.answer("🔄 <b>Начинаю принудительную проверку всех ссылок...</b>", parse_mode='HTML')
+    status_msg = await message.answer("🔄 <b>Проверяю ссылки...</b>", parse_mode='HTML')
 
-    # Получаем активные ссылки для проверки
     active_links = await db.get_active_links()
 
     if not active_links:
-        await status_msg.edit_text("📭 Нет активных ссылок для проверки.")
+        await status_msg.edit_text("📭 Нет активных ссылок")
         return
 
     await status_msg.edit_text(f"🔄 <b>Проверяю {len(active_links)} ссылок...</b>", parse_mode='HTML')
 
-    # Импортируем LinkChecker здесь, чтобы избежать циклических импортов
     from link_checker import LinkChecker
-
-    # Создаем экземпляр LinkChecker без бота (уведомления не отправляем)
     link_checker = LinkChecker(db, None)
 
     try:
-        # Запускаем проверку
         banned_apps = await link_checker.check_all_links()
 
-        # Формируем отчет
         if banned_apps:
-            # Если есть забаненные приложения - отправляем уведомления всем пользователям
-            link_checker.bot = message.bot  # Временно устанавливаем бота для уведомлений
+            link_checker.bot = message.bot
             await link_checker.notify_users_about_banned_apps(banned_apps)
 
-            report = f"⚠️ <b>Проверка завершена!</b>\n\n"
-            report += f"🔍 Проверено ссылок: {len(active_links)}\n"
-            report += f"🚫 Найдено заблокированных: {len(banned_apps)}\n\n"
-            report += "<b>Заблокированные приложения:</b>\n"
+            report = f"⚠️ <b>Проверка завершена</b>\n\n"
+            report += f"📊 Проверено: {len(active_links)}\n"
+            report += f"🚫 Заблокировано: {len(banned_apps)}\n\n"
+            report += "<b>Список:</b>\n"
 
             for i, app in enumerate(banned_apps, 1):
                 report += f"{i}. {app['name']}"
                 if app.get('company'):
-                    report += f" ({app['company']})"
+                    report += f" • {app['company']}"
                 report += "\n"
 
-            report += f"\n📢 Уведомления отправлены всем пользователям."
+            report += f"\n📢 Уведомления отправлены"
 
         else:
-            report = f"✅ <b>Проверка завершена успешно!</b>\n\n"
-            report += f"🔍 Проверено ссылок: {len(active_links)}\n"
-            report += f"🚫 Заблокированных приложений: 0\n\n"
-            report += "Все приложения доступны! 🎉"
+            report = f"✅ <b>Проверка завершена</b>\n\n"
+            report += f"📊 Проверено: {len(active_links)}\n"
+            report += f"🚫 Заблокировано: 0\n\n"
+            report += "Все приложения доступны 🎉"
 
         await status_msg.edit_text(report, parse_mode='HTML')
 
     except Exception as e:
-        error_msg = f"❌ <b>Ошибка при проверке ссылок!</b>\n\n"
-        error_msg += f"Детали: {str(e)}"
+        error_msg = f"❌ <b>Ошибка проверки</b>\n\n{str(e)}"
         await status_msg.edit_text(error_msg, parse_mode='HTML')
         print(f"Ошибка принудительной проверки: {e}")
 
 
-# ОБРАБОТЧИКИ СОСТОЯНИЙ (после команд!)
-
-@router.message(AddLinkStates.waiting_for_link)
-async def process_link(message: Message, state: FSMContext):
-    """Обработка введенной ссылки"""
-    link = message.text.strip()
-
-    if not is_valid_url(link):
-        await message.answer(
-            "❌ Неверный формат ссылки. Пожалуйста, введите корректную ссылку:\n\n"
-            "Пример: https://apps.apple.com/us/app/...\n\n"
-            "Для отмены отправьте /cancel"
-        )
-        return
-
-    await state.update_data(link=link)
-    await message.answer("📱 Теперь введите название приложения:\n\nДля отмены отправьте /cancel")
-    await state.set_state(AddLinkStates.waiting_for_name)
-
-
-@router.message(AddLinkStates.waiting_for_name)
-async def process_name(message: Message, state: FSMContext):
-    """Обработка названия приложения"""
-    name = message.text.strip()
-
-    if not name:
-        await message.answer("❌ Название не может быть пустым. Попробуйте еще раз:\n\nДля отмены отправьте /cancel")
-        return
-
-    await state.update_data(name=name)
-    await message.answer(
-        "🏢 Введите название компании (или отправьте /skip для пропуска):\n\nДля отмены отправьте /cancel"
-    )
-    await state.set_state(AddLinkStates.waiting_for_company)
-
-
-@router.message(AddLinkStates.waiting_for_company)
-async def process_company(message: Message, state: FSMContext):
-    """Обработка названия компании"""
-    company = message.text.strip() if message.text != "/skip" else None
-
-    await state.update_data(company=company)
-    await message.answer(
-        "🌍 Введите географию (или отправьте /skip для пропуска):\n\nДля отмены отправьте /cancel"
-    )
-    await state.set_state(AddLinkStates.waiting_for_geo)
-
-
-@router.message(AddLinkStates.waiting_for_geo)
-async def process_geo(message: Message, state: FSMContext):
-    """Обработка географии"""
-    geo = message.text.strip() if message.text != "/skip" else None
-
-    await state.update_data(geo=geo)
-    await message.answer(
-        "📂 Введите тематику (или отправьте /skip для пропуска):\n\nДля отмены отправьте /cancel"
-    )
-    await state.set_state(AddLinkStates.waiting_for_topic)
-
-
-@router.message(AddLinkStates.waiting_for_topic)
-async def process_topic(message: Message, state: FSMContext):
-    """Обработка тематики"""
-    topic = message.text.strip() if message.text != "/skip" else None
-
-    await state.update_data(topic=topic)
-    await message.answer(
-        "🔗 Введите провайдера (или отправьте /skip для пропуска):\n\nДля отмены отправьте /cancel"
-    )
-    await state.set_state(AddLinkStates.waiting_for_provider)
-
-
-@router.message(AddLinkStates.waiting_for_provider)
-async def process_provider(message: Message, state: FSMContext, db: DatabaseManager):
-    """Финальная обработка и сохранение данных с проверкой ссылки"""
-    provider = message.text.strip() if message.text != "/skip" else None
-
-    # Получаем все собранные данные
-    data = await state.get_data()
-    data['provider'] = provider
-
-    # Отправляем сообщение о начале проверки
-    check_msg = await message.answer("🔄 Проверяю доступность ссылки перед добавлением...")
-
-    # Импортируем LinkChecker для проверки
-    from link_checker import LinkChecker
-    link_checker = LinkChecker(db, None)
-
-    try:
-        # Проверяем ссылку
-        link, status_code = await link_checker.check_single_link(data['link'])
-
-        # Анализируем результат проверки
-        if status_code == 200:
-            # Ссылка доступна - сохраняем в базу
-            success = await db.add_app_link(
-                link=data['link'],
-                name=data['name'],
-                created_by=message.from_user.id,
-                company=data.get('company'),
-                geo=data.get('geo'),
-                topic=data.get('topic'),
-                provider=data.get('provider')
-            )
-
-            if success:
-                # Формируем сообщение с информацией о добавленном приложении
-                msg = "✅ <b>Ссылка успешно добавлена и проверена!</b>\n\n"
-                msg += f"📱 <b>Название:</b> {data['name']}\n"
-                msg += f"🔗 <b>Ссылка:</b> <code>{data['link']}</code>\n"
-                msg += f"📊 <b>Статус проверки:</b> ✅ Доступно (HTTP {status_code})\n"
-
-                if data.get('company'):
-                    msg += f"🏢 <b>Компания:</b> {data['company']}\n"
-                if data.get('geo'):
-                    msg += f"🌍 <b>География:</b> {data['geo']}\n"
-                if data.get('topic'):
-                    msg += f"📂 <b>Тематика:</b> {data['topic']}\n"
-                if data.get('provider'):
-                    msg += f"🔗 <b>Провайдер:</b> {data['provider']}\n"
-
-                await check_msg.edit_text(msg, parse_mode='HTML')
-            else:
-                await check_msg.edit_text(
-                    "❌ Ошибка при добавлении ссылки в базу данных. "
-                    "Возможно, такая ссылка уже существует."
-                )
-
-        elif status_code == 404:
-            # Ссылка недоступна (404) - все равно добавляем, но помечаем как забаненную
-            success = await db.add_app_link(
-                link=data['link'],
-                name=data['name'],
-                created_by=message.from_user.id,
-                company=data.get('company'),
-                geo=data.get('geo'),
-                topic=data.get('topic'),
-                provider=data.get('provider')
-            )
-
-            if success:
-                # Сразу помечаем как забаненное
-                await db.update_link_status(data['link'], True)
-
-                msg = "⚠️ <b>Ссылка добавлена, но приложение заблокировано!</b>\n\n"
-                msg += f"📱 <b>Название:</b> {data['name']}\n"
-                msg += f"🔗 <b>Ссылка:</b> <code>{data['link']}</code>\n"
-                msg += f"📊 <b>Статус проверки:</b> 🚫 Заблокировано (HTTP 404)\n"
-
-                if data.get('company'):
-                    msg += f"🏢 <b>Компания:</b> {data['company']}\n"
-                if data.get('geo'):
-                    msg += f"🌍 <b>География:</b> {data['geo']}\n"
-                if data.get('topic'):
-                    msg += f"📂 <b>Тематика:</b> {data['topic']}\n"
-                if data.get('provider'):
-                    msg += f"🔗 <b>Провайдер:</b> {data['provider']}\n"
-
-                msg += "\n⚠️ Приложение будет помечено как заблокированное."
-
-                await check_msg.edit_text(msg, parse_mode='HTML')
-            else:
-                await check_msg.edit_text(
-                    "❌ Ошибка при добавлении ссылки в базу данных. "
-                    "Возможно, такая ссылка уже существует."
-                )
-
-        else:
-            # Другие статус коды (таймаут, ошибка соединения и т.д.)
-            # Добавляем как активное, но предупреждаем
-            success = await db.add_app_link(
-                link=data['link'],
-                name=data['name'],
-                created_by=message.from_user.id,
-                company=data.get('company'),
-                geo=data.get('geo'),
-                topic=data.get('topic'),
-                provider=data.get('provider')
-            )
-
-            if success:
-                status_text = "Ошибка соединения" if status_code == 0 else f"HTTP {status_code}"
-
-                msg = "⚠️ <b>Ссылка добавлена с предупреждением!</b>\n\n"
-                msg += f"📱 <b>Название:</b> {data['name']}\n"
-                msg += f"🔗 <b>Ссылка:</b> <code>{data['link']}</code>\n"
-                msg += f"📊 <b>Статус проверки:</b> ⚠️ {status_text}\n"
-
-                if data.get('company'):
-                    msg += f"🏢 <b>Компания:</b> {data['company']}\n"
-                if data.get('geo'):
-                    msg += f"🌍 <b>География:</b> {data['geo']}\n"
-                if data.get('topic'):
-                    msg += f"📂 <b>Тематика:</b> {data['topic']}\n"
-                if data.get('provider'):
-                    msg += f"🔗 <b>Провайдер:</b> {data['provider']}\n"
-
-                msg += f"\n⚠️ Не удалось проверить доступность. Приложение добавлено как активное."
-
-                await check_msg.edit_text(msg, parse_mode='HTML')
-            else:
-                await check_msg.edit_text(
-                    "❌ Ошибка при добавлении ссылки в базу данных. "
-                    "Возможно, такая ссылка уже существует."
-                )
-
-    except Exception as e:
-        # При ошибке проверки все равно добавляем приложение
-        success = await db.add_app_link(
-            link=data['link'],
-            name=data['name'],
-            created_by=message.from_user.id,
-            company=data.get('company'),
-            geo=data.get('geo'),
-            topic=data.get('topic'),
-            provider=data.get('provider')
-        )
-
-        if success:
-            msg = "⚠️ <b>Ссылка добавлена, но произошла ошибка при проверке!</b>\n\n"
-            msg += f"📱 <b>Название:</b> {data['name']}\n"
-            msg += f"🔗 <b>Ссылка:</b> <code>{data['link']}</code>\n"
-            msg += f"📊 <b>Статус проверки:</b> ❌ Ошибка проверки\n"
-            msg += f"🔧 <b>Детали ошибки:</b> {str(e)}\n"
-            msg += f"\n⚠️ Приложение добавлено как активное."
-
-            await check_msg.edit_text(msg, parse_mode='HTML')
-        else:
-            await check_msg.edit_text(
-                "❌ Ошибка при добавлении ссылки в базу данных. "
-                "Возможно, такая ссылка уже существует."
-            )
-
-        print(f"Ошибка при проверке ссылки при добавлении: {e}")
-
-    await state.clear()
-
-
-@router.message(RemoveLinkStates.waiting_for_indices)
-async def process_remove_indices(message: Message, state: FSMContext, db: DatabaseManager):
-    """Обработка удаления приложений по индексам"""
-    try:
-        # Парсим индексы
-        indices_text = message.text.strip()
-        indices = [int(x.strip()) for x in indices_text.split()]
-
-        # Получаем сохраненный список ссылок
-        data = await state.get_data()
-        links = data.get('links', [])
-
-        if not links:
-            await message.answer("❌ Ошибка: список приложений не найден.")
-            await state.clear()
-            return
-
-        # Проверяем валидность индексов
-        invalid_indices = [i for i in indices if i < 1 or i > len(links)]
-        if invalid_indices:
-            await message.answer(
-                f"❌ Неверные номера: {', '.join(map(str, invalid_indices))}\n"
-                f"Доступные номера: 1-{len(links)}\n\n"
-                "Попробуйте еще раз или отправьте /cancel для отмены."
-            )
-            return
-
-        # Удаляем дубликаты и сортируем по убыванию (чтобы индексы не сбились)
-        unique_indices = sorted(set(indices), reverse=True)
-
-        # Удаляем приложения
-        removed_apps = []
-        failed_removals = []
-
-        for index in unique_indices:
-            link_to_remove = links[index - 1]  # Индекс с 0
-            success = await db.remove_app_link(link_to_remove['link'])
-
-            if success:
-                removed_apps.append(f"{index}. {link_to_remove['name']}")
-            else:
-                failed_removals.append(f"{index}. {link_to_remove['name']}")
-
-        # Формируем ответ
-        response = ""
-
-        if removed_apps:
-            response += "✅ <b>Успешно удалены:</b>\n"
-            response += "\n".join(removed_apps)
-
-        if failed_removals:
-            if response:
-                response += "\n\n"
-            response += "❌ <b>Не удалось удалить:</b>\n"
-            response += "\n".join(failed_removals)
-
-        if not response:
-            response = "❌ Не удалось удалить ни одного приложения."
-
-        await message.answer(response, parse_mode='HTML')
-
-    except ValueError:
-        await message.answer(
-            "❌ Неверный формат. Отправьте номера через пробел (например: 1 3 5)\n\n"
-            "Для отмены отправьте /cancel"
-        )
-        return
-    except Exception as e:
-        await message.answer("❌ Произошла ошибка при удалении приложений.")
-        print(f"Ошибка при удалении: {e}")
-
-    await state.clear()
-
-
-@router.message(PromoteAdminStates.waiting_for_user)
-async def process_promote_admin(message: Message, state: FSMContext, db: DatabaseManager):
-    """Обработка назначения администратора"""
-    try:
-        user_id = None
-
-        # Если сообщение переслано
-        if message.forward_from:
-            user_id = message.forward_from.id
-            username = message.forward_from.username or "неизвестно"
-            full_name = message.forward_from.full_name or "неизвестно"
-
-        # Если отправлен ID числом
-        elif message.text.strip().isdigit():
-            user_id = int(message.text.strip())
-            username = "неизвестно"
-            full_name = "неизвестно"
-
-        else:
-            await message.answer(
-                "❌ Неверный формат. Перешлите сообщение от пользователя "
-                "или отправьте его Telegram ID (число).\n\n"
-                "Для отмены отправьте /cancel"
-            )
-            return
-
-        # Проверяем, не является ли пользователь уже админом/овнером
-        current_role = await db.get_user_role(user_id)
-
-        if current_role == UserRole.OWNER:
-            await message.answer("❌ Этот пользователь уже является владельцем.")
-            await state.clear()
-            return
-
-        if current_role == UserRole.ADMIN:
-            await message.answer("❌ Этот пользователь уже является администратором.")
-            await state.clear()
-            return
-
-        # Добавляем пользователя если его нет в базе
-        if current_role is None:
-            await db.add_user(user_id, username, full_name, UserRole.ADMIN)
-
-            # Обновляем команды для нового администратора
-            from bot_commands import BotCommandsManager
-            commands_manager = BotCommandsManager(message.bot, db)
-            await commands_manager.set_user_commands_by_role(user_id)
-
-            await message.answer(
-                f"✅ Пользователь {user_id} добавлен в базу и назначен администратором.\n"
-                f"🔧 Команды администратора для него обновлены!"
-            )
-        else:
-            # Обновляем роль существующего пользователя
-            success = await db.update_user_role(user_id, UserRole.ADMIN)
-            if success:
-                # Обновляем команды для пользователя
-                from bot_commands import BotCommandsManager
-                commands_manager = BotCommandsManager(message.bot, db)
-                await commands_manager.set_user_commands_by_role(user_id)
-
-                await message.answer(
-                    f"✅ Пользователь {user_id} назначен администратором.\n"
-                    f"🔧 Команды администратора для него обновлены!"
-                )
-            else:
-                await message.answer("❌ Ошибка при назначении администратора.")
-
-    except ValueError:
-        await message.answer(
-            "❌ Неверный формат ID. Отправьте корректный Telegram ID (число).\n\n"
-            "Для отмены отправьте /cancel"
-        )
-        return
-    except Exception as e:
-        await message.answer("❌ Произошла ошибка при назначении администратора.")
-        print(f"Ошибка при назначении админа: {e}")
-
-    await state.clear()
-
-
 # ПОСЛЕДНИЙ обработчик для неизвестных сообщений
 @router.message()
-async def handle_unknown_message(message: Message, state: FSMContext):
+async def handle_unknown_message(message: Message):
     """Обработка неожиданных сообщений"""
-    current_state = await state.get_state()
-
-    if current_state:
-        await message.answer(
-            "❓ Неизвестная команда. Для отмены текущей операции отправьте /cancel"
-        )
-    else:
-        await message.answer(
-            "❓ Неизвестная команда. Используйте /start для просмотра доступных команд."
-        )
+    await message.answer("❓ Неизвестная команда\n/start для просмотра команд")

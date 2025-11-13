@@ -28,11 +28,11 @@ class LinkChecker:
         except asyncio.TimeoutError:
             self.logger.warning(f"Таймаут при проверке ссылки: {link}")
             await self.db.update_last_checked(link)
-            return link, 408  # Request Timeout
+            return link, 408
         except aiohttp.ClientError as e:
             self.logger.error(f"Ошибка клиента при проверке {link}: {e}")
             await self.db.update_last_checked(link)
-            return link, 0  # Ошибка соединения
+            return link, 0
         except Exception as e:
             self.logger.error(f"Неожиданная ошибка при проверке {link}: {e}")
             await self.db.update_last_checked(link)
@@ -47,7 +47,6 @@ class LinkChecker:
 
         self.logger.info(f"Проверка {len(active_links)} ссылок...")
 
-        # Создаем задачи для параллельной проверки
         tasks = []
         for link_data in active_links:
             task = asyncio.create_task(
@@ -55,7 +54,6 @@ class LinkChecker:
             )
             tasks.append(task)
 
-        # Ждем выполнения всех задач
         results = await asyncio.gather(*tasks, return_exceptions=True)
 
         banned_apps = []
@@ -73,7 +71,6 @@ class LinkChecker:
 
             self.logger.info(f"Ссылка {link} вернула статус: {status_code}")
 
-            # Если получили 404, помечаем как забаненное
             if status_code == 404:
                 await self.db.update_link_status(link, True)
                 banned_apps.append({
@@ -81,12 +78,10 @@ class LinkChecker:
                     'company': link_data['company'],
                     'link': link,
                     'geo': link_data['geo'],
-                    'topic': link_data['topic'],
-                    'provider': link_data['provider']
+                    'topic': link_data['topic']
                 })
                 self.logger.warning(f"Приложение забанено: {link_data['name']} ({link})")
             elif status_code == 200:
-                # Приложение доступно - ничего не делаем
                 self.logger.info(f"Приложение доступно: {link_data['name']} ({link})")
 
         return banned_apps
@@ -105,26 +100,24 @@ class LinkChecker:
             for user_id in users:
                 try:
                     await self.bot.send_message(user_id, message, parse_mode='HTML')
-                    await asyncio.sleep(0.1)  # Небольшая пауза между отправками
+                    await asyncio.sleep(0.1)
                 except Exception as e:
                     self.logger.error(f"Ошибка отправки уведомления пользователю {user_id}: {e}")
 
     def _format_ban_notification(self, app: Dict[str, Any]) -> str:
         """Форматирование сообщения об забаненном приложении"""
-        message = f"🚫 <b>ПРИЛОЖЕНИЕ ЗАБЛОКИРОВАНО</b>\n\n"
-        message += f"📱 <b>Название:</b> {app['name']}\n"
+        message = f"🚫 <b>ЗАБЛОКИРОВАНО</b>\n\n"
+        message += f"📱 {app['name']}\n"
 
         if app['company']:
-            message += f"🏢 <b>Компания:</b> {app['company']}\n"
+            message += f"🏢 {app['company']}\n"
         if app['geo']:
-            message += f"🌍 <b>География:</b> {app['geo']}\n"
+            message += f"🌍 {app['geo']}\n"
         if app['topic']:
-            message += f"📂 <b>Тематика:</b> {app['topic']}\n"
-        if app['provider']:
-            message += f"🔗 <b>Провайдер:</b> {app['provider']}\n"
+            message += f"📂 {app['topic']}\n"
 
-        message += f"\n🔗 <b>Ссылка:</b> <code>{app['link']}</code>\n"
-        message += f"⏰ <b>Время проверки:</b> {datetime.now().strftime('%d.%m.%Y %H:%M:%S')}"
+        message += f"\n🔗 <code>{app['link']}</code>\n"
+        message += f"⏰ {datetime.now().strftime('%d.%m.%Y %H:%M')}"
 
         return message
 
@@ -148,13 +141,12 @@ class LinkChecker:
                 else:
                     self.logger.info("Забаненных приложений не найдено")
 
-                # Ждем следующую проверку
                 self.logger.info(f"Следующая проверка через {CHECK_INTERVAL // 3600} часов")
                 await asyncio.sleep(CHECK_INTERVAL)
 
             except Exception as e:
                 self.logger.error(f"Ошибка в цикле мониторинга: {e}")
-                await asyncio.sleep(300)  # Пауза 5 минут при ошибке
+                await asyncio.sleep(300)
 
     def stop_monitoring(self):
         """Остановка мониторинга"""
